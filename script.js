@@ -7,10 +7,12 @@
   const REFRESH_MS = 30000;
   const TICK_MS    = 1000;
 
-  // Locais de carregamento (PC139 a esquerda, PC141 a direita)
+  // Locais de carregamento, da esquerda para a direita
   const locations = [
     { name: "PC139", key: "pc139" },
     { name: "PC141", key: "pc141" },
+    { name: "PC160", key: "pc160" },
+    { name: "PC159", key: "pc159" },
   ];
 
   const STATUS_LABEL = {
@@ -271,7 +273,7 @@
     const pick = () => statuses[Math.floor(Math.random() * statuses.length)];
     const next = {};
     allKeys.forEach((key, idx) => {
-      const n = key.startsWith("pc") ? 2 : 3;
+      const n = key === "pc159" ? 1 : key.startsWith("pc") ? 2 : 3;
       const goOffline = idx % 9 === 0;
       next[key] = Array.from({ length: n }, (_, i) => ({
         plug: i + 1,
